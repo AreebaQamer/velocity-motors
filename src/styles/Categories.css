@@ -1,0 +1,59 @@
+/* logo: VELOCITY. in one line, MOTORS below */
+.navbar .brand { display: block; line-height: 1; }
+.navbar .brand span { display: inline; position: static; margin: 0; }
+.navbar .brand small { display: block; margin-top: 8px; }
+
+/* navbar dropdown */
+.nav-dropdown { position: relative; display: flex; align-items: center; }
+.nav-dropdown > a { display: inline-flex; align-items: center; gap: 6px; }
+
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  left: -18px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 12px 0;
+  background: #101820;
+  border-top: 2px solid #c5a46d;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: 0.25s ease;
+}
+
+.nav-dropdown:hover .nav-menu,
+.nav-dropdown:focus-within .nav-menu { opacity: 1; visibility: visible; transform: none; }
+
+.nav-menu a { padding: 11px 22px; color: #f7f4ed; font-size: 14px; text-decoration: none; }
+.nav-menu a:hover { color: #e6cf9f; background: rgba(197, 164, 109, 0.12); }
+
+.mobile-nav .mobile-sub { padding-left: 24px; font-size: 13px; opacity: 0.8; }
+
+/* rental page filter buttons */
+.category-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+
+.category-filters button {
+  padding: 13px 24px;
+  border: 1px solid #d8d1c3;
+  background: #fff;
+  color: #101820;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.category-filters button:hover { border-color: #c5a46d; }
+.category-filters button.active { background: #101820; border-color: #101820; color: #e6cf9f; }
+
+/* home category tiles: 6 cards, 3 per row */
+.home-page .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .home-page .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .home-page .category-grid { grid-template-columns: 1fr; } }

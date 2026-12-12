@@ -1,0 +1,150 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  --black: #101820;
+  --dark: #17232d;
+  --slate: #29333b;
+  --gold: #c5a46d;
+  --gold-light: #dfc18c;
+  --ivory: #f5f3ef;
+  --white: #ffffff;
+  --muted: #9ca5ab;
+  --border: rgba(197, 164, 109, 0.22);
+  --heading-font: 'Playfair Display', serif;
+  --body-font: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body-font);
+  background: var(--ivory);
+  color: var(--black);
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.section-padding {
+  padding: 110px 8%;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 18px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+
+h2 {
+  font-family: var(--heading-font);
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+.btn-gold,
+.btn-outline,
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 25px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+  border: 1px solid var(--gold);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: white;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--black);
+}
+
+.btn-outline-dark {
+  color: var(--black);
+  background: transparent;
+}
+
+.btn-outline-dark:hover {
+  background: var(--black);
+  color: white;
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--black);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 8px;
+}
+
+.empty-state {
+  padding: 70px 20px;
+  text-align: center;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 75px 6%;
+  }
+}

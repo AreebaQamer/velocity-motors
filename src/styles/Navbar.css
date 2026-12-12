@@ -1,0 +1,139 @@
+
+.navbar {
+  width: 100%;
+  background: #101820;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(197, 164, 109, 0.2);
+}
+
+.nav-container {
+  height: 88px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--heading-font);
+  color: white;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand span {
+  color: var(--gold);
+  display: inline;
+}
+
+.brand small {
+  font-family: var(--body-font);
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  margin-top: 6px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  font-size: 13px;
+  color: #d6d9db;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  background: var(--gold);
+  bottom: -10px;
+  left: 0;
+}
+
+.nav-cta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 19px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.nav-cta:hover {
+  background: var(--gold-light);
+}
+
+.mobile-toggle,
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .desktop-nav {
+    gap: 18px;
+  }
+
+  .nav-container {
+    padding: 0 5%;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav-container {
+    height: 76px;
+  }
+
+  .desktop-nav,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: flex;
+    background: none;
+    border: none;
+    color: var(--gold);
+    padding: 8px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 7% 25px;
+    gap: 0;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .mobile-nav a {
+    color: white;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .mobile-nav a.active {
+    color: var(--gold);
+  }
+}
