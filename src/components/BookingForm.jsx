@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { CalendarDays, MapPin, CarFront, ArrowRight } from "lucide-react";
 
@@ -9,6 +8,9 @@ export default function BookingForm() {
     pickup: "",
     returnDate: "",
   });
+
+  // aaj ki date (YYYY-MM-DD), taake purani date select na ho
+  const today = new Date().toLocaleDateString("en-CA");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -59,8 +61,14 @@ I would like to make an inquiry.`;
         <input
           type="date"
           required
+          min={today}
           value={form.pickup}
-          onChange={(e) => setForm({ ...form, pickup: e.target.value })}
+          onChange={(e) => {
+            const pickup = e.target.value;
+            // return date pickup se pehle ho to khali kar do
+            const returnDate = form.returnDate < pickup ? "" : form.returnDate;
+            setForm({ ...form, pickup, returnDate });
+          }}
         />
       </div>
 
@@ -69,7 +77,7 @@ I would like to make an inquiry.`;
         <input
           type="date"
           required
-          min={form.pickup || undefined}
+          min={form.pickup || today}
           value={form.returnDate}
           onChange={(e) => setForm({ ...form, returnDate: e.target.value })}
         />
